@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CovoitEST</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>CovoitEST</h1>
+    <p>Le covoiturage entre étudiants</p>
+  </header>
+  <main>
+    <p id="message" role="status" hidden></p>
+
+    <section>
+      <h2>Publier un trajet</h2>
+      <form id="form-trajet" class="grille">
+        <label>Conducteur <input name="conducteur" required></label>
+        <label>Départ <input name="villeDepart" required></label>
+        <label>Arrivée <input name="villeArrivee" required></label>
+        <label>Date et heure <input name="dateHeure" type="datetime-local" required></label>
+        <label>Places <input name="placesDisponibles" type="number" min="1" max="8" required></label>
+        <label>Prix (DH) <input name="prix" type="number" min="0" step="0.5" required></label>
+        <button>Publier</button>
+      </form>
+    </section>
+
+    <section>
+      <h2>Trajets à venir</h2>
+      <form id="form-recherche" class="grille">
+        <label>Départ <input name="depart"></label>
+        <label>Arrivée <input name="arrivee"></label>
+        <label>Date <input name="date" type="date"></label>
+        <button>Rechercher</button>
+      </form>
+      <div id="liste"></div>
+    </section>
+
+    <details>
+      <summary>Espace administrateur</summary>
+      <label>Clé API <input id="cle" type="password" autocomplete="off"></label>
+    </details>
+  </main>
+
+  <dialog id="dialogue">
+    <h2 id="titre-reservation"></h2>
+    <form id="form-reservation">
+      <label>Votre nom <input name="nomPassager" required></label>
+      <label>Téléphone <input name="telephone" placeholder="0612345678" required></label>
+      <p id="erreur-reservation" role="alert"></p>
+      <button>Confirmer</button>
+      <button type="button" id="fermer" class="secondaire">Fermer</button>
+    </form>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
