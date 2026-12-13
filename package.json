@@ -1,0 +1,14 @@
+{
+  "name": "covoit-est",
+  "version": "1.0.0",
+  "description": "Mini-projet : covoiturage entre étudiants (Express + MongoDB + Mongoose)",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node --watch app.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "mongoose": "^9.13.4"
+  }
+}
